@@ -39,16 +39,19 @@
         android:text="@string/dark_theme" />
 
     <TextView
+        android:id="@+id/shareAppButton"
         style="@style/SettingsMenuItem"
         android:text="@string/share_app"
         app:drawableEndCompat="@drawable/ic_share" />
 
     <TextView
+        android:id="@+id/supportButton"
         style="@style/SettingsMenuItem"
         android:text="@string/write_to_support"
         app:drawableEndCompat="@drawable/ic_support" />
 
     <TextView
+        android:id="@+id/agreementButton"
         style="@style/SettingsMenuItem"
         android:text="@string/user_agreement"
         app:drawableEndCompat="@drawable/ic_arrow_forward" />
