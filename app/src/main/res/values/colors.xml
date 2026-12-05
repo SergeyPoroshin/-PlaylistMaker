@@ -12,4 +12,8 @@
     <color name="settings_background">#FFFFFF</color>
     <color name="text_primary">#1A1B22</color>
     <color name="settings_icon">#AEAFB4</color>
+    <color name="search_background">@color/yp_white</color>
+    <color name="search_field_background">#E6E8EB</color>
+    <color name="search_field_hint">@color/yp_gray</color>
+    <color name="search_navigation_divider">@color/search_field_background</color>
 </resources>
