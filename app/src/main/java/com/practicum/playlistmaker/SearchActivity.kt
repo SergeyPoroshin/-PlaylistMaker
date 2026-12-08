@@ -15,13 +15,16 @@ import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class SearchActivity : AppCompatActivity() {
+    private lateinit var queryInput: EditText
+    private var queryText = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_search)
 
         val root = findViewById<View>(R.id.searchRoot)
-        val query = findViewById<EditText>(R.id.searchQuery)
+        queryInput = findViewById(R.id.searchQuery)
         val clearButton = findViewById<View>(R.id.clearSearchButton)
         val navigation = findViewById<View>(R.id.searchNavigation)
         val navigationMenu = findViewById<BottomNavigationView>(R.id.searchNavigationMenu)
@@ -49,14 +52,14 @@ class SearchActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(root)
 
         if (savedInstanceState == null) root.requestFocus()
-        clearButton.isVisible = query.text.isNotEmpty()
-        query.doAfterTextChanged { text ->
-            clearButton.isVisible = !text.isNullOrEmpty()
+        queryInput.doAfterTextChanged { text ->
+            queryText = text?.toString().orEmpty()
+            clearButton.isVisible = queryText.isNotEmpty()
             // TODO: search for tracks when the search data source is added.
         }
 
         clearButton.setOnClickListener {
-            query.text.clear()
+            queryInput.text.clear()
             root.requestFocus()
             insetsController.hide(WindowInsetsCompat.Type.ime())
         }
@@ -76,5 +79,30 @@ class SearchActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_QUERY_TEXT, queryText)
+        outState.putInt(KEY_SELECTION_START, queryInput.selectionStart)
+        outState.putInt(KEY_SELECTION_END, queryInput.selectionEnd)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        val value = savedInstanceState.getString(KEY_QUERY_TEXT).orEmpty()
+        queryInput.setText(value)
+
+        val start = savedInstanceState.getInt(KEY_SELECTION_START, value.length)
+        val end = savedInstanceState.getInt(KEY_SELECTION_END, value.length)
+        if (start in 0..value.length && end in 0..value.length) {
+            queryInput.setSelection(start, end)
+        }
+    }
+
+    private companion object {
+        const val KEY_QUERY_TEXT = "search.queryText"
+        const val KEY_SELECTION_START = "search.selectionStart"
+        const val KEY_SELECTION_END = "search.selectionEnd"
     }
 }
