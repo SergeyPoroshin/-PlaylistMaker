@@ -44,6 +44,7 @@
             android:maxLines="1"
             android:paddingStart="@dimen/search_text_start"
             android:paddingEnd="@dimen/space_12"
+            android:saveEnabled="false"
             android:selectAllOnFocus="false"
             android:singleLine="true"
             android:textColor="@color/yp_black"
