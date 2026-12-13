@@ -17,24 +17,21 @@
         android:text="@string/search"
         android:textColor="@color/text_primary" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/search_input_row_height"
         android:layout_marginHorizontal="@dimen/space_16">
 
         <View
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="@dimen/search_field_height"
-            android:background="@drawable/bg_search_field"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/bg_search_field" />
 
         <androidx.appcompat.widget.AppCompatEditText
             android:id="@+id/searchQuery"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:background="@null"
             android:fontFamily="@font/ys_text_regular"
             android:gravity="start|center_vertical"
@@ -43,26 +40,20 @@
             android:inputType="text"
             android:maxLines="1"
             android:paddingStart="@dimen/search_text_start"
-            android:paddingEnd="@dimen/space_12"
+            android:paddingEnd="@dimen/search_clear_touch_size"
             android:saveEnabled="false"
             android:selectAllOnFocus="false"
             android:singleLine="true"
             android:textColor="@color/yp_black"
             android:textColorHint="@color/search_field_hint"
-            android:textSize="@dimen/text_size_16"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/clearSearchButton"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:textSize="@dimen/text_size_16" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="@dimen/space_16"
             android:layout_height="@dimen/space_16"
+            android:layout_gravity="start|center_vertical"
             android:layout_marginStart="@dimen/space_12"
             android:importantForAccessibility="no"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_search"
             app:tint="@color/search_field_hint" />
 
@@ -70,17 +61,15 @@
             android:id="@+id/clearSearchButton"
             android:layout_width="@dimen/search_clear_touch_size"
             android:layout_height="@dimen/search_clear_touch_size"
+            android:layout_gravity="end|center_vertical"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/clear_search_query"
             android:padding="@dimen/space_16"
             android:scaleType="fitCenter"
             android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_clear" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
 
     <Space
         android:layout_width="match_parent"
@@ -106,8 +95,8 @@
             android:elevation="0dp"
             app:itemHorizontalTranslationEnabled="false"
             app:itemIconTint="@color/search_navigation_item"
-            app:itemPaddingTop="@dimen/space_8"
             app:itemPaddingBottom="@dimen/space_8"
+            app:itemPaddingTop="@dimen/space_8"
             app:itemTextAppearanceActive="@style/SearchNavigationLabel"
             app:itemTextAppearanceActiveBoldEnabled="false"
             app:itemTextAppearanceInactive="@style/SearchNavigationLabel"
