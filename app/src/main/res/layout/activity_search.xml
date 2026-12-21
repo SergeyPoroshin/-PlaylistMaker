@@ -71,10 +71,15 @@
 
     </FrameLayout>
 
-    <Space
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/tracksList"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/space_16"
+        android:paddingBottom="@dimen/space_8"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
     <LinearLayout
         android:id="@+id/searchNavigation"
