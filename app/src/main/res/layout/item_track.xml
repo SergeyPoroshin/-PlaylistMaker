@@ -6,7 +6,7 @@
     android:minHeight="@dimen/track_item_height"
     android:paddingStart="@dimen/track_item_padding_start"
     android:paddingTop="@dimen/space_8"
-    android:paddingEnd="@dimen/space_16"
+    android:paddingEnd="@dimen/track_item_padding_end"
     android:paddingBottom="@dimen/space_8">
 
     <com.google.android.material.imageview.ShapeableImageView
@@ -24,13 +24,14 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/space_8"
+        android:layout_marginEnd="@dimen/space_8"
         android:ellipsize="end"
         android:fontFamily="@font/ys_text_regular"
         android:maxLines="1"
         android:textColor="@color/text_primary"
         android:textSize="@dimen/text_size_16"
         app:layout_constraintBottom_toTopOf="@id/artistName"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/trackArrow"
         app:layout_constraintStart_toEndOf="@id/trackArtwork"
         app:layout_constraintTop_toTopOf="@id/trackArtwork"
         app:layout_constraintVertical_chainStyle="packed" />
@@ -43,7 +44,7 @@
         android:ellipsize="end"
         android:fontFamily="@font/ys_text_regular"
         android:maxLines="1"
-        android:textColor="@color/yp_gray"
+        android:textColor="@color/track_secondary_text"
         android:textSize="@dimen/text_size_11"
         app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toBottomOf="@id/trackArtwork"
@@ -57,14 +58,29 @@
         android:id="@+id/trackTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_8"
+        android:layout_marginStart="@dimen/track_info_dot_padding"
+        android:layout_marginEnd="@dimen/space_8"
+        android:drawablePadding="@dimen/track_info_dot_padding"
         android:fontFamily="@font/ys_text_regular"
+        android:gravity="center_vertical"
         android:maxLines="1"
-        android:textColor="@color/yp_gray"
+        android:textColor="@color/track_secondary_text"
         android:textSize="@dimen/text_size_11"
+        app:drawableStartCompat="@drawable/ic_track_info_dot"
         app:layout_constraintBottom_toBottomOf="@id/artistName"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/trackArrow"
         app:layout_constraintStart_toEndOf="@id/artistName"
         app:layout_constraintTop_toTopOf="@id/artistName" />
+
+    <ImageView
+        android:id="@+id/trackArrow"
+        android:layout_width="@dimen/icon_size"
+        android:layout_height="@dimen/icon_size"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_arrow_forward"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/track_secondary_text" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
