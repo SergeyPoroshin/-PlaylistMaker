@@ -71,38 +71,14 @@
 
     </FrameLayout>
 
-    <Space
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/tracksList"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/space_16"
+        android:paddingBottom="@dimen/space_8"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-    <LinearLayout
-        android:id="@+id/searchNavigation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="@color/search_navigation_divider" />
-
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/searchNavigationMenu"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/header_height"
-            android:background="@color/search_background"
-            android:elevation="0dp"
-            app:itemHorizontalTranslationEnabled="false"
-            app:itemIconTint="@color/search_navigation_item"
-            app:itemPaddingBottom="@dimen/space_8"
-            app:itemPaddingTop="@dimen/space_8"
-            app:itemTextAppearanceActive="@style/SearchNavigationLabel"
-            app:itemTextAppearanceActiveBoldEnabled="false"
-            app:itemTextAppearanceInactive="@style/SearchNavigationLabel"
-            app:itemTextColor="@color/search_navigation_item"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/search_navigation" />
-
-    </LinearLayout>
 </LinearLayout>
